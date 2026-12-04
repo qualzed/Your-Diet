@@ -6,7 +6,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { sendCalculation, getProductList } from '../client';
 import { writeUserFoodHistory } from './historyScreen.js';
 import * as appStyle from './styles/main.js';
-import { isUserLoggedIn } from '../account/user.js';
+import { isUserLoggedIn, returnHistorySaveStatus } from '../account/user.js';
 
 let APP_NAME = "YOUR DIET";
 
@@ -49,7 +49,8 @@ export default function HomeScreen({ navigation }) {
     if (data && data.status === "success") {
         setResult(data);
         const isLogged = await isUserLoggedIn();
-        if (isLogged === true) {
+        const isWriteHistory = await returnHistorySaveStatus();
+        if (isLogged === true & isWriteHistory === true) {
           writeUserFoodHistory(1, productId, weight, data.calories, data.protein, data.fat, data.carbs);
         }
     } else if (data) {

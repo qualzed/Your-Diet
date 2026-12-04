@@ -106,7 +106,7 @@ def userAuthorization(data: userAccountRequest):
     try:
         if db.checkAuthorizationUserData(data.username, data.password):
             return {"status": "success"}
-        return {"status": "error", "message": "Неправильный логин или пароль."}
+        return {"status": "error", "message": "Какие-то данные неправильные, либо, данный пользователь не зарегестрирован"}
     except Exception as e:
         traceback.print_exc()
         return {"status": "backend_error", "details": str(e)}
