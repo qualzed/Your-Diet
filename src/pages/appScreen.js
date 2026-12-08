@@ -8,8 +8,6 @@ import { writeUserFoodHistory } from './historyScreen.js';
 import * as appStyle from './styles/main.js';
 import { isUserLoggedIn, returnHistorySaveStatus } from '../account/user.js';
 
-let APP_NAME = "YOUR DIET";
-
 export default function HomeScreen({ navigation }) {
   // Шрифт загружаем
   const [loaded] = useFonts({
@@ -64,7 +62,12 @@ export default function HomeScreen({ navigation }) {
     // Pressable фиксит клавиатуру
   <Pressable onPress={() => Keyboard.dismiss()} style={styles.container}>
     <View style={styles.container}>
-      <Text style={styles.AppHeader}>{APP_NAME}</Text>
+        <View style={styles.header}>
+          <View>
+            <Text style={styles.headerSubtitle}>YOUR DIET</Text>
+            <Text style={styles.headerTitle}>Калькулятор</Text>
+          </View>
+        </View>
         
         <View style={styles.formContainer}>
         <Text style={styles.inputLabel}>Продукт</Text>
@@ -86,7 +89,7 @@ export default function HomeScreen({ navigation }) {
           valueField="food_id"      // Получаем айдишку
           value={productId}
           onChange={item => {
-          setProductId(item.food_id); // Сохраняет выбранный продукт
+            setProductId(item.food_id); // Сохраняет выбранный продукт
           }}
         />
 
@@ -124,18 +127,25 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: appStyle.BG_COLOR,
   },
-  AppHeader: {
-    marginTop: '20%',
-    textAlign: 'center',
+  header: {
+    margin: 20,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 28,
+  },
+  headerSubtitle: {
+    color: '#80C69B',
+    fontSize: 10,
     fontWeight: 'bold',
-    fontFamily: 'Exo',
-    fontSize: 34,
-    letterSpacing: 6,
-    color: appStyle.FG_COLOR,
-    marginBottom: 36,
-    textShadowColor: appStyle.FG_COLOR,
-    textShadowOffset: { width: 0, height: 0 },
-    textShadowRadius: 18,
+    letterSpacing: 3,
+    marginTop: 50
+  },
+  headerTitle: {
+    color: appStyle.WHITE,
+    fontSize: 30,
+    fontWeight: 'bold',
+    fontFamily: 'Exo'
   },
   formContainer: {
     marginHorizontal: 20,
@@ -148,7 +158,7 @@ const styles = StyleSheet.create({
     shadowColor: appStyle.FG_COLOR,
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 0.25,
-    shadowRadius: 20,
+    shadowRadius: 10,
     elevation: 10,
   },
   inputLabel: {
