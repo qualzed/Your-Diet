@@ -82,7 +82,8 @@ export const makeUserLoggedIn = async () => {
 };
 
 export async function updateHistorySaveStatus(status) {
-     await storage.setItem("calcHistory", toString(status)); // Не может тут можно и boolean хранить
+     await storage.setItem("calcHistory", status.toString()); // Не может тут можно и boolean хранить
+     console.log(`Статус сохранения истории БЖУ в updateHistorySaveStatus: ${status.toString()}`);
 };
 
 export const returnHistorySaveStatus = async () => {
