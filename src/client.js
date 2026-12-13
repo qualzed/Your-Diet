@@ -12,6 +12,25 @@ export async function getProductList() {
   }
 }
 
+export async function getFoodHistory(time) {
+  try {
+    const data = await getUserProfile(await getUserUsername());
+    const response = await fetch(`${API_URL}/getHistory`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userID: data.userID,
+        time: time
+      })
+    });
+
+    return await response.json();
+  } catch (error) {
+    console.error('Ошибка при отправке запроса на бэкенд: ', error);
+    return null;
+  }
+}
+
 export async function sendCalculation(productId, weightGrams) {
   // Отменяем если данные не переданы
   if (!productId || !weightGrams) {

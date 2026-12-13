@@ -33,7 +33,9 @@ export async function writeUserFoodHistory(userID, foodID, grams, calories, prot
 export default function HistoryScreen() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [historyType, setHistoryType] = useState(0);
-  const [foodHistory] = useState([]);
+  const [foodHistory, addFoodHistory] = useState([
+    // { id: '1', food: 'Курица', grams: 150.0, calories: 224.4, proteins: 22.9, fats: 1.4, carbs: 17.2 }
+  ]);
 
   useFonts({ Exo: require('./../../assets/fonts/Exo2-Regular.ttf') });
 
@@ -56,6 +58,7 @@ export default function HistoryScreen() {
   const renderHistoryItem = ({ item }) => (
     <View style={styles.historyItem}>
       <Text style={styles.foodName}>{item.food}</Text>
+      <Text style={styles.foodData}>{item.grams} г · {item.calories} ккал · Б: {item.proteins} г · Ж: {item.fats} г · У: {item.carbs} г</Text>
       <Text style={styles.arrowText}>›</Text>
     </View>
   );
@@ -217,6 +220,11 @@ const styles = StyleSheet.create({
   foodName: {
     color: appStyle.WHITE,
     fontSize: 16,
+    fontFamily: 'Exo'
+  },
+  foodData: {
+    color: '#a8a8a8',
+    fontSize: 14,
     fontFamily: 'Exo'
   },
   arrowText: {
